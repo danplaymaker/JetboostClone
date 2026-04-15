@@ -11,12 +11,14 @@
       wrapper,
       allItems: items,
       hiddenBySearch: /* @__PURE__ */ new Set(),
+      hiddenByFilter: /* @__PURE__ */ new Set(),
       visibleCount: Number.POSITIVE_INFINITY,
       countEl: null,
       emptyEl: null,
       loadMoreBtn: null,
       loadMoreCountEl: null,
-      loadMoreIncrement: 9
+      loadMoreIncrement: 9,
+      filterControls: []
     };
     registry.set(id, s);
     return s;
@@ -25,7 +27,7 @@
     let matched = 0;
     let shown = 0;
     for (const item of s.allItems) {
-      const hidden = s.hiddenBySearch.has(item);
+      const hidden = s.hiddenBySearch.has(item) || s.hiddenByFilter.has(item);
       if (hidden) {
         item.style.display = "none";
         continue;
@@ -249,15 +251,105 @@
     return count;
   }
 
+  // src/filter.ts
+  var FILTER_FIELD_CLASS = "boost-filter-field";
+  function escapeAttr(s) {
+    return s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  }
+  function readItemValues(item, key) {
+    const fields = item.querySelectorAll(
+      `.${FILTER_FIELD_CLASS}[data-boost-filter-key="${escapeAttr(key)}"]`
+    );
+    const out = [];
+    fields.forEach((el) => {
+      var _a, _b;
+      const raw = (_b = (_a = el.getAttribute("data-boost-filter-value")) != null ? _a : el.textContent) != null ? _b : "";
+      out.push(normaliseText(raw));
+    });
+    return out;
+  }
+  function applyFilter(state) {
+    const active = /* @__PURE__ */ new Map();
+    for (const ctl of state.filterControls) {
+      if (!ctl.input.checked) continue;
+      if (ctl.value === "") continue;
+      let set = active.get(ctl.key);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        active.set(ctl.key, set);
+      }
+      set.add(normaliseText(ctl.value));
+    }
+    state.hiddenByFilter.clear();
+    if (active.size > 0) {
+      for (const item of state.allItems) {
+        let matchesAll = true;
+        for (const [key, wanted] of active) {
+          const itemValues = readItemValues(item, key);
+          const hit = itemValues.some((v) => wanted.has(v));
+          if (!hit) {
+            matchesAll = false;
+            break;
+          }
+        }
+        if (!matchesAll) state.hiddenByFilter.add(item);
+      }
+    }
+    applyVisibility(state);
+  }
+  function initFilter() {
+    var _a;
+    const elements = findByPrefix("boost-filter-");
+    const byId = /* @__PURE__ */ new Map();
+    for (const [el, id] of elements) {
+      if (id === "field") continue;
+      let input = null;
+      if (el instanceof HTMLInputElement) {
+        input = el;
+      } else {
+        input = el.querySelector('input[type="checkbox"], input[type="radio"]');
+      }
+      if (!input) continue;
+      const key = (_a = el.getAttribute("data-boost-filter-key")) != null ? _a : input.getAttribute("data-boost-filter-key");
+      if (!key) continue;
+      const value = input.value;
+      let arr = byId.get(id);
+      if (!arr) {
+        arr = [];
+        byId.set(id, arr);
+      }
+      arr.push({ input, key, value });
+    }
+    let count = 0;
+    for (const [id, controls] of byId) {
+      const wrapper = document.querySelector(`.boost-list-${id}`);
+      if (!wrapper) continue;
+      const state = getOrCreate(id, wrapper);
+      state.filterControls = controls;
+      for (const ctl of controls) {
+        ctl.input.addEventListener("change", () => applyFilter(state));
+      }
+      applyFilter(state);
+      count++;
+    }
+    return count;
+  }
+
   // src/index.ts
   function start() {
     let search = 0;
     let loadmore = 0;
     let sort = 0;
+    let filter = 0;
     try {
       search = initSearch();
     } catch (e) {
       console.warn("[boost] search init failed", e);
+    }
+    try {
+      filter = initFilter();
+    } catch (e) {
+      console.warn("[boost] filter init failed", e);
     }
     try {
       loadmore = initLoadMore();
@@ -270,7 +362,7 @@
       console.warn("[boost] sort init failed", e);
     }
     console.log(
-      `[boost] initialised: ${search} search, ${loadmore} loadmore, ${sort} sort`
+      `[boost] initialised: ${search} search, ${filter} filter, ${loadmore} loadmore, ${sort} sort`
     );
   }
   if (document.readyState === "loading") {

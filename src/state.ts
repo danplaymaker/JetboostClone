@@ -4,6 +4,12 @@
 // `boost-list-`). Search, load-more and sort all mutate this state, then call
 // applyVisibility() which is the single source of truth for what renders.
 
+export interface FilterControl {
+  input: HTMLInputElement;
+  key: string;
+  value: string;
+}
+
 export interface ListState {
   id: string;
   wrapper: Element;
@@ -11,6 +17,8 @@ export interface ListState {
   allItems: Element[];
   /** Items currently hidden because they don't match the search query. */
   hiddenBySearch: Set<Element>;
+  /** Items currently hidden because they don't match the active filters. */
+  hiddenByFilter: Set<Element>;
   /** How many matching items load-more is currently revealing.
    *  Number.POSITIVE_INFINITY means "no cap" (load-more not active). */
   visibleCount: number;
@@ -24,6 +32,8 @@ export interface ListState {
   loadMoreCountEl: Element | null;
   /** Increment per load-more click. */
   loadMoreIncrement: number;
+  /** Filter controls (checkboxes/radios) bound to this list. */
+  filterControls: FilterControl[];
 }
 
 const registry = new Map<string, ListState>();
@@ -37,12 +47,14 @@ export function getOrCreate(id: string, wrapper: Element): ListState {
     wrapper,
     allItems: items,
     hiddenBySearch: new Set(),
+    hiddenByFilter: new Set(),
     visibleCount: Number.POSITIVE_INFINITY,
     countEl: null,
     emptyEl: null,
     loadMoreBtn: null,
     loadMoreCountEl: null,
     loadMoreIncrement: 9,
+    filterControls: [],
   };
   registry.set(id, s);
   return s;
@@ -62,7 +74,7 @@ export function applyVisibility(s: ListState): void {
   let shown = 0; // items actually visible (after load-more cap)
 
   for (const item of s.allItems) {
-    const hidden = s.hiddenBySearch.has(item);
+    const hidden = s.hiddenBySearch.has(item) || s.hiddenByFilter.has(item);
     if (hidden) {
       (item as HTMLElement).style.display = 'none';
       continue;

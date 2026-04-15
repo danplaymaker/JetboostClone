@@ -2,7 +2,8 @@
 
 A self-hosted Webflow CMS enhancement script. Drop one `<script>` tag into a
 Webflow site, add a few class names in the Designer, and you get live search,
-load-more pagination, and sortable lists. No backend, no per-site build.
+faceted filters, load-more pagination, and sortable lists. No backend, no
+per-site build.
 
 This is a drop-in replacement for the parts of [Jetboost](https://jetboost.io)
 I use across client sites — built so I only have to host and maintain one
@@ -10,20 +11,21 @@ file.
 
 ## Why
 
-Jetboost is great but bills per site. Three features (search, load-more, sort)
+Jetboost is great but bills per site. Search, filter, load-more and sort
 account for ~95% of what I actually use it for. Those are all client-side DOM
 operations against Webflow's standard `w-dyn-list` markup, so they can live in
-a single ~4 KB script with no per-site configuration.
+a single ~5 KB script with no per-site configuration.
 
 ## What's in the box
 
 | Feature       | What it does                                                     |
 | ------------- | ---------------------------------------------------------------- |
 | Live search   | Real-time text filtering of CMS items as the user types          |
+| Filters       | Faceted checkbox/radio filters (OR within key, AND across keys)  |
 | Load more     | Replaces Webflow's pagination with a "show N more" button        |
 | Sort dropdown | Reorders CMS items by any field, ascending or descending         |
 
-All three coexist on the same list, share state, and each scope to a list via
+All four coexist on the same list, share state, and each scope to a list via
 an instance id in the class name (e.g. `boost-list-products`).
 
 ## Hosting
@@ -118,7 +120,100 @@ Multiple lists on the same page is fine — give them different ids.
 
 ---
 
-## Feature 2: Load more
+## Feature 2: Filters
+
+Faceted checkbox/radio filters. Two semantics:
+
+- **Within a single filter group (one key) — OR.** Tick "Wood" and "Metal" and
+  you get items that are wood **or** metal.
+- **Across multiple groups — AND.** Tick "Material: Wood" and "Category:
+  Furniture" and you get items that are wood **and** furniture.
+
+This is the standard faceted-filter behaviour every shop site uses.
+
+### What you'll add in Webflow
+
+1. On your **Collection List Wrapper**, add the class
+   `boost-list-products` (same as for the other features).
+2. Inside the **Collection Item template**, add a small element (a Text Block
+   with display none, or a hidden `<span>`) for each filterable field, with:
+   - class `boost-filter-field`
+   - custom attribute `data-boost-filter-key="category"`
+   - text content set to the value (e.g. "furniture")
+
+   You can have multiple `boost-filter-field` elements with the same key per
+   item — that's how an item ends up "in" multiple categories.
+
+   Bind these to your CMS fields the way you'd bind any text element. For
+   tag-style multi-reference fields, drop the field inside a Collection List
+   nested in the item, classed the same way.
+
+3. Outside the list, drop a **Form** with **Form Checkbox** elements (or
+   **Form Radio Button** for single-select). For each checkbox/radio:
+   - Add the class `boost-filter-products` to the input itself (open the
+     Navigator, expand the Form Checkbox, click the inner `<input>`, then add
+     the class in the Style panel). You can alternatively put the class on
+     the parent `.w-checkbox` label wrapper — the script handles both.
+   - Add a custom attribute `data-boost-filter-key="category"`.
+   - Set the input's **Value** field to the value to match
+     (e.g. `furniture`). For radios, also set a shared `name` so the browser
+     enforces single-select.
+
+4. *(Optional)* Add a "no constraint" radio with `value=""` (empty string) as
+   the default — checking it clears the filter for that key without
+   unchecking everything else. The script treats an empty value as "no
+   constraint imposed by this control."
+
+### Example
+
+```html
+<!-- Filter UI -->
+<label><input type="checkbox" class="boost-filter-shop"
+              data-boost-filter-key="material" value="wood"> Wood</label>
+<label><input type="checkbox" class="boost-filter-shop"
+              data-boost-filter-key="material" value="metal"> Metal</label>
+<label><input type="checkbox" class="boost-filter-shop"
+              data-boost-filter-key="category" value="furniture"> Furniture</label>
+
+<!-- Collection Item template -->
+<div class="w-dyn-item">
+  <h3>Oak Bookshelf</h3>
+  <span class="boost-filter-field" data-boost-filter-key="material" hidden>wood</span>
+  <span class="boost-filter-field" data-boost-filter-key="category" hidden>furniture</span>
+  <span class="boost-filter-field" data-boost-filter-key="category" hidden>storage</span>
+</div>
+```
+
+### Behaviour
+
+- Items with no value for a filter key the user is *actively* filtering on
+  are hidden. (If you tick "Category: Electronics", items without a category
+  field never show up.)
+- Filters play nicely with search, sort and load-more. The load-more cap and
+  visible count reflect items that survive *both* search and filter.
+- Toggling any filter updates the page immediately — no debounce, no
+  intermediate states.
+
+### Gotchas
+
+- The **value** attribute is what gets matched, not the visible label. Keep
+  values lowercase and consistent (`furniture`, not `Furniture`) — the
+  script normalises both sides to lowercase internally, but matching uses
+  exact equality after that, so `"home decor"` won't match `"home-decor"`.
+- For `data-boost-filter-value` overrides on items: use these when your CMS
+  field outputs formatted text (e.g. "In Stock ✓") and you want the script
+  to match against a clean value (`yes`).
+- Webflow's Form Checkbox wraps the real `<input>` inside a `.w-checkbox`
+  label. Both the wrapper and the input work as the class target — but the
+  `data-boost-filter-key` attribute and the `value` attribute *must* be set
+  on a place the script can read. The script checks the wrapper first, then
+  the input, so adding the key attribute to the wrapper is fine.
+- The instance id `field` is reserved (it would collide with
+  `boost-filter-field`).
+
+---
+
+## Feature 3: Load more
 
 ### What you'll add in Webflow
 
@@ -164,7 +259,7 @@ Attributes → "+" → name `data-boost-initial`, value `12`.
 
 ---
 
-## Feature 3: Sort dropdown
+## Feature 4: Sort dropdown
 
 ### What you'll add in Webflow
 
@@ -241,17 +336,21 @@ element with a clean machine value:
 | `boost-search-field`               | Element inside Collection Item | Text content is searchable                   |
 | `boost-empty-{id}`                 | Any element                    | Shown when no items match                    |
 | `boost-count-{id}`                 | Any element                    | Text replaced with visible item count        |
+| `boost-filter-{id}`                | Checkbox/radio input or its wrapper | Filter control for that list            |
+| `boost-filter-field`               | Element inside Collection Item | Holds a filterable value                     |
 | `boost-loadmore-{id}`              | Button element                 | "Load more" button                           |
 | `boost-loadmore-count-{id}`        | Element inside button (or anywhere) | Text replaced with next-page count       |
 | `boost-sort-{id}`                  | `<select>` element             | Sort dropdown                                |
 | `boost-sort-field`                 | Element inside Collection Item | Holds a sortable value                       |
 
-| Data attribute                | Where it goes                | Default | Purpose                                |
-| ----------------------------- | ---------------------------- | ------- | -------------------------------------- |
-| `data-boost-initial`          | Collection List Wrapper      | `9`     | Initial visible count for load-more    |
-| `data-boost-increment`        | Collection List Wrapper      | initial | Items revealed per load-more click     |
-| `data-boost-sort-key`         | `.boost-sort-field` element  | —       | Which field this element represents    |
-| `data-boost-sort-value`       | `.boost-sort-field` element  | text    | Override the value used for sorting    |
+| Data attribute                | Where it goes                  | Default | Purpose                                |
+| ----------------------------- | ------------------------------ | ------- | -------------------------------------- |
+| `data-boost-initial`          | Collection List Wrapper        | `9`     | Initial visible count for load-more    |
+| `data-boost-increment`        | Collection List Wrapper        | initial | Items revealed per load-more click     |
+| `data-boost-filter-key`       | `.boost-filter-{id}` control / `.boost-filter-field` element | — | Which field this control filters / which field this value belongs to |
+| `data-boost-filter-value`     | `.boost-filter-field` element  | text    | Override the value used for filtering  |
+| `data-boost-sort-key`         | `.boost-sort-field` element    | —       | Which field this element represents    |
+| `data-boost-sort-value`       | `.boost-sort-field` element    | text    | Override the value used for sorting    |
 
 ---
 
@@ -280,7 +379,7 @@ use this on production client sites.
 **Open the browser console.** On startup the script logs one line:
 
 ```
-[boost] initialised: N search, M loadmore, K sort
+[boost] initialised: N search, F filter, M loadmore, K sort
 ```
 
 - All zeros? → The script ran but found no matching classes. Check
@@ -312,6 +411,7 @@ or missing values get pushed to the bottom.
 /src
   index.ts        // entry point, runs on DOMContentLoaded
   search.ts       // live search feature
+  filter.ts       // checkbox/radio filter feature
   loadmore.ts     // load-more feature
   sort.ts         // sort dropdown feature
   state.ts        // shared per-instance state + applyVisibility()
@@ -339,18 +439,18 @@ test changes against fixtures that mimic Webflow's rendered CMS markup.
 ## Architecture in 60 seconds
 
 A single per-list **state object** holds the truth: which items exist, which
-are hidden by search, how many load-more is currently revealing. Each feature
-mutates that state and then calls `applyVisibility()`, which is the single
-DOM-writing function. This means the three features can't get out of sync —
-search doesn't have to know about load-more, sort doesn't have to know about
-search. They all funnel through one render pass.
+are hidden by search, which are hidden by filters, how many load-more is
+currently revealing. Each feature mutates that state and then calls
+`applyVisibility()`, which is the single DOM-writing function. This means the
+four features can't get out of sync — search doesn't have to know about
+load-more, sort doesn't have to know about filters. They all funnel through
+one render pass.
 
 ---
 
-## Out of scope (for v1)
+## Out of scope
 
 - Favourites / wishlists (would need a backend).
-- Checkbox / radio filters.
+- Range-slider filters (price >= X, date between Y and Z).
+- URL state sync (`?q=...&material=oak`) for shareable filtered links.
 - Webflow API integration, server-side rendering, framework adapters.
-
-These may show up in v2.

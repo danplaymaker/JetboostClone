@@ -7,15 +7,22 @@
 import { initSearch } from './search.js';
 import { initLoadMore } from './loadmore.js';
 import { initSort } from './sort.js';
+import { initFilter } from './filter.js';
 
 function start(): void {
   let search = 0;
   let loadmore = 0;
   let sort = 0;
+  let filter = 0;
   try {
     search = initSearch();
   } catch (e) {
     console.warn('[boost] search init failed', e);
+  }
+  try {
+    filter = initFilter();
+  } catch (e) {
+    console.warn('[boost] filter init failed', e);
   }
   try {
     loadmore = initLoadMore();
@@ -28,7 +35,7 @@ function start(): void {
     console.warn('[boost] sort init failed', e);
   }
   console.log(
-    `[boost] initialised: ${search} search, ${loadmore} loadmore, ${sort} sort`,
+    `[boost] initialised: ${search} search, ${filter} filter, ${loadmore} loadmore, ${sort} sort`,
   );
 }
 

@@ -7,8 +7,8 @@
 </head>
 <body>
   <nav><a href="index.html">&larr; back</a></nav>
-  <h1>Search + sort + load more on one list</h1>
-  <p class="muted">All three features wired to the same instance id (<code>shop</code>).</p>
+  <h1>Search + filter + sort + load more on one list</h1>
+  <p class="muted">All four features wired to the same instance id (<code>shop</code>).</p>
 
   <div class="toolbar">
     <input type="search" class="boost-search-input-shop" placeholder="Search...">
@@ -24,6 +24,18 @@
     <span class="muted"><span class="boost-count-shop">0</span> showing</span>
   </div>
 
+  <div class="toolbar" style="background:#f5f5f5;padding:.75em 1em;border-radius:4px">
+    <strong style="font-size:.85em">Material:</strong>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="oak"> Oak</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="walnut"> Walnut</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="pine"> Pine</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="ash"> Ash</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="cedar"> Cedar</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="birch"> Birch</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="maple"> Maple</label>
+    <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="teak"> Teak</label>
+  </div>
+
   <div class="empty boost-empty-shop" style="display:none">No items match.</div>
 
   <div class="w-dyn-list boost-list-shop" data-boost-initial="3" data-boost-increment="3">
@@ -34,6 +46,7 @@
           <span class="boost-search-field">cedar wood furniture</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">249</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2024-09-01</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>cedar</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -42,6 +55,7 @@
           <span class="boost-search-field">oak wood furniture</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">599</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2025-02-14</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>oak</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -50,6 +64,7 @@
           <span class="boost-search-field">ash wood furniture</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">399</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2023-11-20</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>ash</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -58,6 +73,7 @@
           <span class="boost-search-field">birch seating</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">89</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2025-04-01</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>birch</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -66,6 +82,7 @@
           <span class="boost-search-field">walnut wood desk</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">1299</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2024-06-10</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>walnut</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -74,6 +91,7 @@
           <span class="boost-search-field">pine seating</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">179</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2024-12-05</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>pine</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -82,6 +100,7 @@
           <span class="boost-search-field">maple wood storage</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">899</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2025-01-22</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>maple</span>
         </div>
       </li>
       <li class="w-dyn-item">
@@ -90,6 +109,7 @@
           <span class="boost-search-field">teak wood storage</span> ·
           £<span class="boost-sort-field" data-boost-sort-key="price">749</span> ·
           <span class="boost-sort-field" data-boost-sort-key="date">2024-03-18</span>
+          <span class="boost-filter-field" data-boost-filter-key="material" hidden>teak</span>
         </div>
       </li>
     </ul>

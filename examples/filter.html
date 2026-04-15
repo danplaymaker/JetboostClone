@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>boost — filter example</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+  .filters { display: flex; gap: 1.5em; flex-wrap: wrap; margin: 1em 0; padding: 1em; background: #f5f5f5; border-radius: 6px; }
+  .filter-group { display: flex; flex-direction: column; gap: .25em; }
+  .filter-group strong { font-size: .85em; text-transform: uppercase; color: #666; margin-bottom: .25em; }
+  .filter-group label { display: flex; gap: .5em; align-items: center; cursor: pointer; }
+</style>
+</head>
+<body>
+  <nav><a href="index.html">&larr; back</a></nav>
+  <h1>Faceted filters</h1>
+  <p class="muted">Tick boxes to narrow the list. Within a group: OR. Across groups: AND.</p>
+
+  <div class="filters">
+    <div class="filter-group">
+      <strong>Category</strong>
+      <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="category" value="furniture"> Furniture</label>
+      <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="category" value="lighting"> Lighting</label>
+      <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="category" value="storage"> Storage</label>
+    </div>
+    <div class="filter-group">
+      <strong>Material</strong>
+      <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="wood"> Wood</label>
+      <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="metal"> Metal</label>
+      <label><input type="checkbox" class="boost-filter-shop" data-boost-filter-key="material" value="fabric"> Fabric</label>
+    </div>
+    <div class="filter-group">
+      <strong>In stock?</strong>
+      <label><input type="radio" name="stock" class="boost-filter-shop" data-boost-filter-key="stock" value="" checked> Any</label>
+      <label><input type="radio" name="stock" class="boost-filter-shop" data-boost-filter-key="stock" value="yes"> Yes only</label>
+      <label><input type="radio" name="stock" class="boost-filter-shop" data-boost-filter-key="stock" value="no"> Out of stock</label>
+    </div>
+  </div>
+
+  <p class="muted"><span class="boost-count-shop">0</span> showing</p>
+  <div class="empty boost-empty-shop" style="display:none">No items match those filters.</div>
+
+  <div class="w-dyn-list boost-list-shop">
+    <ul class="w-dyn-items">
+      <li class="w-dyn-item">
+        <h3>Oak Bookshelf</h3>
+        <div class="meta">
+          <span class="boost-filter-field" data-boost-filter-key="category">furniture</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="category">storage</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="material">wood</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="stock">yes</span>        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3>Steel Floor Lamp</h3>
+        <div class="meta">
+          <span class="boost-filter-field" data-boost-filter-key="category">lighting</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="material">metal</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="stock">yes</span>        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3>Wool Pouffe</h3>
+        <div class="meta">
+          <span class="boost-filter-field" data-boost-filter-key="category">furniture</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="material">fabric</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="stock">no</span>        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3>Walnut Sideboard</h3>
+        <div class="meta">
+          <span class="boost-filter-field" data-boost-filter-key="category">furniture</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="category">storage</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="material">wood</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="stock">yes</span>        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3>Brass Pendant Light</h3>
+        <div class="meta">
+          <span class="boost-filter-field" data-boost-filter-key="category">lighting</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="material">metal</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="stock">no</span>        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3>Linen Storage Box</h3>
+        <div class="meta">
+          <span class="boost-filter-field" data-boost-filter-key="category">storage</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="material">fabric</span> ·
+          <span class="boost-filter-field" data-boost-filter-key="stock">yes</span>        </div>
+      </li>
+    </ul>
+  </div>
+
+  <script src="/dist/boost.js"></script>
+</body>
+</html>
