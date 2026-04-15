@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>boost — load more example</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+  <nav><a href="index.html">&larr; back</a></nav>
+  <h1>Load more</h1>
+  <p class="muted">Initial 4 items, then 4 more per click. The button hides itself when the list is exhausted.</p>
+
+  <div class="w-dyn-list boost-list-articles" data-boost-initial="4" data-boost-increment="4">
+    <ul class="w-dyn-items">
+      <li class="w-dyn-item"><h3>Article one</h3><div class="meta">Lorem ipsum dolor sit amet.</div></li>
+      <li class="w-dyn-item"><h3>Article two</h3><div class="meta">Consectetur adipiscing elit.</div></li>
+      <li class="w-dyn-item"><h3>Article three</h3><div class="meta">Sed do eiusmod tempor.</div></li>
+      <li class="w-dyn-item"><h3>Article four</h3><div class="meta">Incididunt ut labore.</div></li>
+      <li class="w-dyn-item"><h3>Article five</h3><div class="meta">Et dolore magna aliqua.</div></li>
+      <li class="w-dyn-item"><h3>Article six</h3><div class="meta">Ut enim ad minim veniam.</div></li>
+      <li class="w-dyn-item"><h3>Article seven</h3><div class="meta">Quis nostrud exercitation.</div></li>
+      <li class="w-dyn-item"><h3>Article eight</h3><div class="meta">Ullamco laboris nisi.</div></li>
+      <li class="w-dyn-item"><h3>Article nine</h3><div class="meta">Ut aliquip ex ea commodo.</div></li>
+      <li class="w-dyn-item"><h3>Article ten</h3><div class="meta">Duis aute irure dolor.</div></li>
+    </ul>
+  </div>
+
+  <p style="margin-top:1.5em">
+    <button class="boost-loadmore-articles">Show <span class="boost-loadmore-count-articles">4</span> more</button>
+  </p>
+
+  <script src="/dist/boost.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>boost — sort example</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+  <nav><a href="index.html">&larr; back</a></nav>
+  <h1>Sort dropdown</h1>
+  <p class="muted">Pick an option to reorder the items. Numeric, date, and string types are detected automatically.</p>
+
+  <div class="toolbar">
+    <label>Sort by:
+      <select class="boost-sort-products">
+        <option value="">— pick —</option>
+        <option value="title:asc">Title (A–Z)</option>
+        <option value="title:desc">Title (Z–A)</option>
+        <option value="price:asc">Price (low to high)</option>
+        <option value="price:desc">Price (high to low)</option>
+        <option value="date:desc">Newest first</option>
+        <option value="date:asc">Oldest first</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="w-dyn-list boost-list-products">
+    <ul class="w-dyn-items">
+      <li class="w-dyn-item">
+        <h3 class="boost-sort-field" data-boost-sort-key="title">Cedar Side Table</h3>
+        <div class="meta">
+          Price: <span class="boost-sort-field" data-boost-sort-key="price">£249</span> ·
+          Added: <span class="boost-sort-field" data-boost-sort-key="date">2024-09-01</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-sort-field" data-boost-sort-key="title">Oak Bookshelf</h3>
+        <div class="meta">
+          Price: <span class="boost-sort-field" data-boost-sort-key="price">£599</span> ·
+          Added: <span class="boost-sort-field" data-boost-sort-key="date">2025-02-14</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-sort-field" data-boost-sort-key="title">Ash Coffee Table</h3>
+        <div class="meta">
+          Price: <span class="boost-sort-field" data-boost-sort-key="price">£399</span> ·
+          Added: <span class="boost-sort-field" data-boost-sort-key="date">2023-11-20</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-sort-field" data-boost-sort-key="title">Birch Stool</h3>
+        <div class="meta">
+          Price: <span class="boost-sort-field" data-boost-sort-key="price">£89</span> ·
+          Added: <span class="boost-sort-field" data-boost-sort-key="date">2025-04-01</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-sort-field" data-boost-sort-key="title">Walnut Desk</h3>
+        <div class="meta">
+          Price: <span class="boost-sort-field" data-boost-sort-key="price">£1,299</span> ·
+          Added: <span class="boost-sort-field" data-boost-sort-key="date">2024-06-10</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <script src="/dist/boost.js"></script>
+</body>
+</html>

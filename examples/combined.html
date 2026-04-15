@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>boost — combined example</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+  <nav><a href="index.html">&larr; back</a></nav>
+  <h1>Search + sort + load more on one list</h1>
+  <p class="muted">All three features wired to the same instance id (<code>shop</code>).</p>
+
+  <div class="toolbar">
+    <input type="search" class="boost-search-input-shop" placeholder="Search...">
+    <label>Sort:
+      <select class="boost-sort-shop">
+        <option value="title:asc">A–Z</option>
+        <option value="title:desc">Z–A</option>
+        <option value="price:asc">Price low → high</option>
+        <option value="price:desc">Price high → low</option>
+        <option value="date:desc">Newest first</option>
+      </select>
+    </label>
+    <span class="muted"><span class="boost-count-shop">0</span> showing</span>
+  </div>
+
+  <div class="empty boost-empty-shop" style="display:none">No items match.</div>
+
+  <div class="w-dyn-list boost-list-shop" data-boost-initial="3" data-boost-increment="3">
+    <ul class="w-dyn-items">
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Cedar Side Table</h3>
+        <div class="meta">
+          <span class="boost-search-field">cedar wood furniture</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">249</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2024-09-01</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Oak Bookshelf</h3>
+        <div class="meta">
+          <span class="boost-search-field">oak wood furniture</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">599</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2025-02-14</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Ash Coffee Table</h3>
+        <div class="meta">
+          <span class="boost-search-field">ash wood furniture</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">399</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2023-11-20</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Birch Stool</h3>
+        <div class="meta">
+          <span class="boost-search-field">birch seating</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">89</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2025-04-01</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Walnut Desk</h3>
+        <div class="meta">
+          <span class="boost-search-field">walnut wood desk</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">1299</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2024-06-10</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Pine Bench</h3>
+        <div class="meta">
+          <span class="boost-search-field">pine seating</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">179</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2024-12-05</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Maple Wardrobe</h3>
+        <div class="meta">
+          <span class="boost-search-field">maple wood storage</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">899</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2025-01-22</span>
+        </div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field boost-sort-field" data-boost-sort-key="title">Teak Sideboard</h3>
+        <div class="meta">
+          <span class="boost-search-field">teak wood storage</span> ·
+          £<span class="boost-sort-field" data-boost-sort-key="price">749</span> ·
+          <span class="boost-sort-field" data-boost-sort-key="date">2024-03-18</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <p style="margin-top:1.5em">
+    <button class="boost-loadmore-shop">Show <span class="boost-loadmore-count-shop">3</span> more</button>
+  </p>
+
+  <script src="/dist/boost.js"></script>
+</body>
+</html>

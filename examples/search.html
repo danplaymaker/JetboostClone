@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>boost — search example</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+  <nav><a href="index.html">&larr; back</a></nav>
+  <h1>Live search</h1>
+  <p class="muted">Type a query — items hide in real time. Try "blue", "shoe", "leather".</p>
+
+  <div class="toolbar">
+    <input type="search" class="boost-search-input-products" placeholder="Search products...">
+    <span class="muted"><span class="boost-count-products">0</span> showing</span>
+  </div>
+
+  <div class="empty boost-empty-products" style="display:none">No products match that search.</div>
+
+  <div class="w-dyn-list boost-list-products">
+    <ul class="w-dyn-items">
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field">Blue Suede Shoes</h3>
+        <div class="meta boost-search-field">leather, blue, footwear</div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field">Red Canvas Sneakers</h3>
+        <div class="meta boost-search-field">canvas, red, footwear</div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field">Brown Leather Boots</h3>
+        <div class="meta boost-search-field">leather, brown, boots</div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field">White Tennis Shoes</h3>
+        <div class="meta boost-search-field">white, sport, footwear</div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field">Black Hiking Boots</h3>
+        <div class="meta boost-search-field">leather, black, boots</div>
+      </li>
+      <li class="w-dyn-item">
+        <h3 class="boost-search-field">Green Running Shoes</h3>
+        <div class="meta boost-search-field">mesh, green, sport</div>
+      </li>
+    </ul>
+  </div>
+
+  <script src="/dist/boost.js"></script>
+</body>
+</html>

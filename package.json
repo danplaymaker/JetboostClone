@@ -1,0 +1,15 @@
+{
+  "name": "boost",
+  "version": "1.0.0",
+  "description": "Self-hosted Webflow CMS enhancement script. Class-name-driven live search, load-more and sorting. A drop-in Jetboost replacement.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch --serve"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  }
+}
